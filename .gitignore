@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+instance/
+logs/
+.pytest_cache/
+.venv/
+*.db
+*.sqlite
+*.sqlite3
+*.mp4

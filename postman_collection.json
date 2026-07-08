@@ -1,0 +1,236 @@
+{
+  "info": {
+    "name": "Enterprise API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/health/",
+          "host": ["http://localhost:5000"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"email\": \"user@example.com\", \"password\": \"Password1\" }"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/auth/register",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "Verify Email",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"token\": \"{{verify_token}}\" }"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/auth/verify",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "auth", "verify"]
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"email\": \"user@example.com\", \"password\": \"Password1\" }"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/auth/login",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "pm.environment.set('access_token', json.data.access_token);",
+              "pm.environment.set('refresh_token', json.data.refresh_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refresh Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{refresh_token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/auth/refresh",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "auth", "refresh"]
+        }
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/auth/logout",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "auth", "logout"]
+        }
+      }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"New Product\", \"description\": \"Example\", \"price\": 19.99, \"stock\": 50 }"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/products/",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "products"]
+        }
+      }
+    },
+    {
+      "name": "List Products",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/products/",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "products"]
+        }
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"total\": 99.99 }"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/orders/",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "orders"]
+        }
+      }
+    },
+    {
+      "name": "List Orders",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/orders/",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "orders"]
+        }
+      }
+    },
+    {
+      "name": "Create Notification",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"recipient\": \"user@example.com\", \"subject\": \"Hello\", \"body\": \"Notification body\" }"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/notifications/",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "notifications"]
+        }
+      }
+    },
+    {
+      "name": "List Notifications",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/notifications/",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "notifications"]
+        }
+      }
+    },
+    {
+      "name": "Admin Stats",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/admin/stats",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "admin", "stats"]
+        }
+      }
+    },
+    {
+      "name": "Reports Summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/reports/summary",
+          "host": ["http://localhost:5000"],
+          "path": ["api", "v1", "reports", "summary"]
+        }
+      }
+    }
+  ]
+}
